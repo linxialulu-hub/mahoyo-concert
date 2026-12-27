@@ -3,13 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'sha256-E1mBCEVzhvK3ZiJtlwRByFGT6hogGjqwTBWLw8+3THU='; style-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'sha256-KfRgZGcvwx1n9rL+e/AGbOyraVi/W9I6WQWfOLSepTE='; style-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="在三咲町度过一个冬天。两半场连续演奏，第三首是有珠的钢琴独奏。原唱与纯器乐双版本，可跟谱、选段和查看乐团座席。非官方同人演出，含完整剧透。">
 <meta name="theme-color" content="#091426">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="在魔法消失之前 · 魔法使之夜　·　交响音乐会修订版">
 <meta property="og:description" content="在三咲町度过一个冬天。两半场连续演奏，第三首是有珠的钢琴独奏。原唱与纯器乐双版本，可跟谱、选段和查看乐团座席。非官方同人演出，含完整剧透。">
+<link rel="preload" as="image" type="image/webp" href="scene-1.webp" fetchpriority="low">
+<link rel="preload" as="image" type="image/png" href="glyphs.png">
 <title>在魔法消失之前 · 魔法使之夜交响音乐会 · 修订版</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c1b30'/%3E%3Cpath d='M32 2Q34 30 60 32Q34 34 32 62Q30 34 4 32Q30 30 32 2' fill='%23ffdda2'/%3E%3C/svg%3E">
 <style>:root{color-scheme:dark;--navy:#0a1527;--sky:#adbed2;--mist:#e3ebf4;--line:#a3bad129;--gold:#f4d49c;--pale:#fff2d7;--paper:#fcf9f1;--ink:#182b38;--rust:#96432d;--teal:#146479;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","Yu Mincho","SimSun",serif;--roman:Georgia,"Times New Roman",var(--serif);--sans:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;--digit:"Cascadia Mono",Consolas,monospace;--side:clamp(240px,20.7vw,386px);--pad:clamp(16px,1.64vw,36px);--title:clamp(19px,1.46vw,28px);--s:clamp(12px,.83vw,16px);--m:clamp(13px,.94vw,18px);--h:clamp(17px,1.22vw,24px);--bar:clamp(108px,13.8vh,154px)}
@@ -482,18 +484,6 @@ async function getProgramme(){
  const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
  return await new Response(stream).json();
 }
-function installScenes(target,urls){
- urls.forEach((url,i)=>{
-  const pic=new Image();
-  target.push(pic);
-  pic.decoding='async';
-  pic.fetchPriority=i?'low':'auto';
-  pic.onload=()=>{if(ui.ready&&Math.floor(view.scene/4)===i){view.artKey='';paintScene(view.scene)}};
-  let tries=0;
-  pic.onerror=()=>{if(tries++<2)setTimeout(()=>{pic.src=url+'?retry='+tries},1400*tries)};
-  pic.src=url;
- });
-}
 function connectHalls(node){
  const p=document.createElement('p'),a=document.createElement('a');
  a.href='https://linxialulu-hub.github.io/rewrite-concert/';
@@ -508,6 +498,19 @@ function startHallFailure(e){
 }
 async function enter(){
 const S=await getProgramme();
+function installScenes(target,urls){
+ urls.forEach((url,i)=>{
+  const pic=new Image();
+  target.push(pic);
+  pic.decoding='async';
+  pic.fetchPriority=i?'low':'auto';
+  pic.onload=()=>{if(ui.ready&&Math.floor(view.scene/4)===i){view.artKey='';paintScene(view.scene)}};
+  let tries=0;
+  pic.onerror=()=>{if(tries++<2)setTimeout(()=>{pic.src=url+'?retry='+tries},1400*tries)};
+  pic.src=url;
+ });
+}
+
 
 
 'use strict';
